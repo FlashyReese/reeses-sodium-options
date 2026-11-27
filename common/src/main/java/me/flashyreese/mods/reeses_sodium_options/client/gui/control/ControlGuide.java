@@ -1,28 +1,23 @@
 package me.flashyreese.mods.reeses_sodium_options.client.gui.control;
 
-import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 
-public record ControlGuide(Input input, Component label) {
-    public static ControlGuide press(Component label) {
-        return new ControlGuide(Input.PRESS, label);
-    }
+import java.util.Locale;
 
-    public static ControlGuide navigationLeftRight(Component label) {
-        return new ControlGuide(Input.NAVIGATION_LEFT_RIGHT, label);
-    }
+public enum ControlGuide {
+    BOOLEAN_OPTION,
+    ENUM_OPTION,
+    SLIDER,
+    EDITING_SLIDER,
+    TEXT_FIELD,
+    COLLAPSED_LABEL,
+    EXPANDED_LABEL,
+    RESET_BUTTON,
+    UNDO_BUTTON;
 
-    public static ControlGuide previousTab(Component label) {
-        return new ControlGuide(Input.PREVIOUS_TAB, label);
-    }
+    private final Identifier factId = Identifier.fromNamespaceAndPath("reeses-sodium-options", this.name().toLowerCase(Locale.ROOT));
 
-    public static ControlGuide nextTab(Component label) {
-        return new ControlGuide(Input.NEXT_TAB, label);
-    }
-
-    public enum Input {
-        PRESS,
-        NAVIGATION_LEFT_RIGHT,
-        PREVIOUS_TAB,
-        NEXT_TAB
+    public Identifier factId() {
+        return this.factId;
     }
 }

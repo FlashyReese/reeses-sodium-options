@@ -1,6 +1,7 @@
 package me.flashyreese.mods.reeses_sodium_options.client.gui.frame.option.action;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import me.flashyreese.mods.reeses_sodium_options.client.gui.control.ControlGuide;
 import me.flashyreese.mods.reeses_sodium_options.client.gui.layout.LayoutBounds;
 import net.caffeinemc.mods.sodium.client.config.structure.StatefulOption;
 import net.minecraft.client.gui.ComponentPath;
@@ -36,8 +37,8 @@ public final class OptionActionButtonController {
         this.optionSupplier = optionSupplier;
         // Ordered left-to-right: reset sits to the left of undo.
         this.buttons = new ArrayList<>(2);
-        this.buttons.add(new ActionButton(0, OptionResetAction.ICON, Component.translatable("rso.controller.guide.reset"), option -> Component.translatable("rso.narration.reset_to_default", option.getName()), OptionResetAction::isVisible, OptionResetAction::isActive, OptionResetAction::resetToDefault, clickSound));
-        this.undoButton = new ActionButton(1, OptionUndoAction.ICON, Component.translatable("rso.controller.guide.undo"), option -> Component.translatable("rso.narration.undo_changes", option.getName()), OptionUndoAction::isVisible, OptionUndoAction::isActive, OptionUndoAction::undoChanges, clickSound);
+        this.buttons.add(new ActionButton(0, OptionResetAction.ICON, ControlGuide.RESET_BUTTON, option -> Component.translatable("rso.narration.reset_to_default", option.getName()), OptionResetAction::isVisible, OptionResetAction::isActive, OptionResetAction::resetToDefault, clickSound));
+        this.undoButton = new ActionButton(1, OptionUndoAction.ICON, ControlGuide.UNDO_BUTTON, option -> Component.translatable("rso.narration.undo_changes", option.getName()), OptionUndoAction::isVisible, OptionUndoAction::isActive, OptionUndoAction::undoChanges, clickSound);
         this.buttons.add(this.undoButton);
     }
 
@@ -302,14 +303,14 @@ public final class OptionActionButtonController {
         private final OptionActionButtonElement element;
         private boolean heldVisible;
 
-        private ActionButton(int index, Identifier icon, Component guideLabel, Function<StatefulOption<?>, Component> narrationLabelProvider, Predicate<StatefulOption<?>> visiblePredicate, Predicate<StatefulOption<?>> activePredicate, Consumer<StatefulOption<?>> action, Runnable clickSound) {
+        private ActionButton(int index, Identifier icon, ControlGuide guide, Function<StatefulOption<?>, Component> narrationLabelProvider, Predicate<StatefulOption<?>> visiblePredicate, Predicate<StatefulOption<?>> activePredicate, Consumer<StatefulOption<?>> action, Runnable clickSound) {
             this.index = index;
             this.element = new OptionActionButtonElement(
                     OptionActionButtonController.this.rowBoundsSupplier,
                     OptionActionButtonController.this.optionSupplier,
                     this::buttonsFromRight,
                     icon,
-                    guideLabel,
+                    guide,
                     narrationLabelProvider,
                     visiblePredicate,
                     activePredicate,
