@@ -10,8 +10,7 @@ import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-
-import java.util.List;
+import org.jetbrains.annotations.Nullable;
 
 final class BooleanOptionRow extends AbstractOptionRow {
     private static final int CONTENT_WIDTH = 30;
@@ -37,8 +36,8 @@ final class BooleanOptionRow extends AbstractOptionRow {
     }
 
     @Override
-    public List<ControlGuide> controlGuides() {
-        return this.canShowControlGuide() ? List.of(ControlGuide.press(Component.translatable("rso.controller.guide.toggle"))) : List.of();
+    public @Nullable ControlGuide controlGuide() {
+        return this.canShowControlGuide() ? ControlGuide.BOOLEAN_OPTION : null;
     }
 
     @Override

@@ -1,0 +1,83 @@
+{
+  "rules": [
+    {
+      "for": "controlify:gui_navi_left",
+      "where": "left",
+      "if": {
+        "all_of": ["reeses-sodium-options:editing_slider", "reeses-sodium-options:right_navigation_bound"]
+      },
+      "then": [
+        "/ ",
+        { "keybind": "controlify:gui_navi_right", "font": "controlify:inputs" },
+        " ",
+        { "translate": "rso.controller.guide.adjust_value" }
+      ]
+    },
+    {
+      "for": "controlify:gui_press",
+      "where": "left",
+      "if": "reeses-sodium-options:editing_slider",
+      "then": { "translate": "rso.controller.guide.done" }
+    },
+    {
+      "for": "controlify:gui_press",
+      "where": "left",
+      "if": "reeses-sodium-options:slider",
+      "then": { "translate": "rso.controller.guide.edit_slider" }
+    },
+    {
+      "for": "controlify:gui_press",
+      "where": "left",
+      "if": "reeses-sodium-options:boolean_option",
+      "then": { "translate": "rso.controller.guide.toggle" }
+    },
+    {
+      "for": "controlify:gui_press",
+      "where": "left",
+      "if": "reeses-sodium-options:enum_option",
+      "then": { "translate": "rso.controller.guide.next_value" }
+    },
+    {
+      "for": "controlify:gui_press",
+      "where": "left",
+      "if": "reeses-sodium-options:text_field",
+      "then": { "translate": "rso.controller.guide.edit" }
+    },
+    {
+      "for": "controlify:gui_press",
+      "where": "left",
+      "if": "reeses-sodium-options:collapsed_label",
+      "then": { "translate": "rso.controller.guide.expand" }
+    },
+    {
+      "for": "controlify:gui_press",
+      "where": "left",
+      "if": "reeses-sodium-options:expanded_label",
+      "then": { "translate": "rso.controller.guide.collapse" }
+    },
+    {
+      "for": "controlify:gui_press",
+      "where": "left",
+      "if": "reeses-sodium-options:reset_button",
+      "then": { "translate": "rso.controller.guide.reset" }
+    },
+    {
+      "for": "controlify:gui_press",
+      "where": "left",
+      "if": "reeses-sodium-options:undo_button",
+      "then": { "translate": "rso.controller.guide.undo" }
+    },
+    {
+      "for": "controlify:gui_prev_tab",
+      "where": "left",
+      "if": "reeses-sodium-options:multiple_tabs",
+      "then": { "translate": "rso.controller.guide.previous_tab" }
+    },
+    {
+      "for": "controlify:gui_next_tab",
+      "where": "left",
+      "if": "reeses-sodium-options:multiple_tabs",
+      "then": { "translate": "rso.controller.guide.next_tab" }
+    }
+  ]
+}

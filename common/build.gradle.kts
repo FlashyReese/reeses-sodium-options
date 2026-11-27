@@ -30,6 +30,7 @@ sourceSets.named("main") {
     if (!CONTROLIFY_ENABLED) {
         java.exclude("me/flashyreese/mods/reeses_sodium_options/client/controlify/**")
         resources.exclude("META-INF/services/dev.isxander.controlify.api.ControlifyEntrypoint")
+        resources.exclude("assets/reeses-sodium-options/controller/contextual/guide/options.json")
     }
 }
 
