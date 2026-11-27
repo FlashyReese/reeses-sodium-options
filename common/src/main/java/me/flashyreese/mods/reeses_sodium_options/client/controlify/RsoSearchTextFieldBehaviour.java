@@ -10,6 +10,7 @@ import dev.isxander.controlify.api.screenop.ScreenContext;
 import me.flashyreese.mods.reeses_sodium_options.client.gui.SodiumVideoOptionsScreen;
 import me.flashyreese.mods.reeses_sodium_options.client.gui.search.SearchTextFieldWidget;
 import net.minecraft.client.gui.ComponentPath;
+import org.lwjgl.sdl.SDLKeyboard;
 
 import java.util.Optional;
 
@@ -67,8 +68,9 @@ record RsoSearchTextFieldBehaviour(SearchTextFieldWidget textField) implements E
         }
 
         @Override
-        public boolean acceptKeyCode(int keycode, int scancode, int modifiers) {
-            return this.textField.rso$acceptKeyCode(keycode, scancode, modifiers);
+        public boolean acceptKeyCode(int keyScancode, int ignoredScancode, int modifiers) {
+            int keycode = SDLKeyboard.SDL_GetKeyFromScancode(keyScancode, (short) 0, false);
+            return this.textField.rso$acceptKeyCode(keycode, keyScancode, modifiers);
         }
 
         @Override
