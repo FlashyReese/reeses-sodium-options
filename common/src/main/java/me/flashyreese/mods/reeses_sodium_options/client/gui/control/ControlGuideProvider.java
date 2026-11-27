@@ -1,7 +1,7 @@
 package me.flashyreese.mods.reeses_sodium_options.client.gui.control;
 
-import java.util.List;
+import org.jetbrains.annotations.Nullable;
 
 public interface ControlGuideProvider {
-    List<ControlGuide> controlGuides();
+    @Nullable ControlGuide controlGuide();
 }

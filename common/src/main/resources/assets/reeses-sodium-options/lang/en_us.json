@@ -75,7 +75,7 @@
   "rso.options.focus_border_mode.value.always": "Always",
   "rso.options.focus_border_mode.value.never": "Never",
   "rso.options.controller_guides.name": "Controller Guides",
-  "rso.options.controller_guides.tooltip": "Shows controller button hints in the footer when using a controller.",
+  "rso.options.controller_guides.tooltip": "Shows contextual button hints when using a controller.",
   "rso.options.reset_button_overlay.name": "Reset Button Overlay",
   "rso.options.reset_button_overlay.tooltip": "Shows the reset-to-default button on options whose current value differs from the default.",
   "rso.options.undo_button_overlay.name": "Undo Button Overlay",

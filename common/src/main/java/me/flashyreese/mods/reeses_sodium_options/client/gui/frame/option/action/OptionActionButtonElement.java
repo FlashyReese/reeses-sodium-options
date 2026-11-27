@@ -24,14 +24,13 @@ import java.util.function.Function;
 import java.util.function.IntSupplier;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
-import java.util.List;
 
 final class OptionActionButtonElement implements GuiEventListener, NarratableEntry, ControlGuideProvider {
     private final Supplier<LayoutBounds> rowBoundsSupplier;
     private final Supplier<@Nullable StatefulOption<?>> optionSupplier;
     private final IntSupplier buttonsFromRight;
     private final Identifier icon;
-    private final Component guideLabel;
+    private final ControlGuide guide;
     private final Function<StatefulOption<?>, Component> narrationLabelProvider;
     private final Predicate<StatefulOption<?>> visiblePredicate;
     private final Predicate<StatefulOption<?>> activePredicate;
@@ -42,13 +41,13 @@ final class OptionActionButtonElement implements GuiEventListener, NarratableEnt
     private boolean hovered;
 
     OptionActionButtonElement(Supplier<LayoutBounds> rowBoundsSupplier, Supplier<@Nullable StatefulOption<?>> optionSupplier,
-                              IntSupplier buttonsFromRight, Identifier icon, Component guideLabel, Function<StatefulOption<?>, Component> narrationLabelProvider, Predicate<StatefulOption<?>> visiblePredicate, Predicate<StatefulOption<?>> activePredicate,
+                              IntSupplier buttonsFromRight, Identifier icon, ControlGuide guide, Function<StatefulOption<?>, Component> narrationLabelProvider, Predicate<StatefulOption<?>> visiblePredicate, Predicate<StatefulOption<?>> activePredicate,
                               Consumer<StatefulOption<?>> action, Runnable clickSound, Runnable afterAction) {
         this.rowBoundsSupplier = rowBoundsSupplier;
         this.optionSupplier = optionSupplier;
         this.buttonsFromRight = buttonsFromRight;
         this.icon = icon;
-        this.guideLabel = guideLabel;
+        this.guide = guide;
         this.narrationLabelProvider = narrationLabelProvider;
         this.visiblePredicate = visiblePredicate;
         this.activePredicate = activePredicate;
@@ -71,8 +70,8 @@ final class OptionActionButtonElement implements GuiEventListener, NarratableEnt
     }
 
     @Override
-    public List<ControlGuide> controlGuides() {
-        return this.isFocused() && this.isActive() ? List.of(new ControlGuide(ControlGuide.Input.PRESS, this.guideLabel)) : List.of();
+    public @Nullable ControlGuide controlGuide() {
+        return this.isFocused() && this.isActive() ? this.guide : null;
     }
 
     public LayoutBounds getDimensions() {

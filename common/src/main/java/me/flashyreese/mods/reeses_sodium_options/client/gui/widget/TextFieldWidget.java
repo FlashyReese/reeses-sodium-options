@@ -27,8 +27,6 @@ import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 import org.lwjgl.glfw.GLFW;
 
-import java.util.List;
-
 public class TextFieldWidget extends BaseWidget implements ControlGuideProvider {
     private static final long CURSOR_ANIMATION_DURATION = 750;
 
@@ -54,10 +52,10 @@ public class TextFieldWidget extends BaseWidget implements ControlGuideProvider 
     }
 
     @Override
-    public List<ControlGuide> controlGuides() {
+    public @Nullable ControlGuide controlGuide() {
         return this.isVisible() && this.isEditable() && this.isFocused()
-                ? List.of(ControlGuide.press(Component.translatable("rso.controller.guide.edit")))
-                : List.of();
+                ? ControlGuide.TEXT_FIELD
+                : null;
     }
 
     /** Called whenever the text content changes. */

@@ -3,6 +3,8 @@ package me.flashyreese.mods.reeses_sodium_options.client.controlify;
 import dev.isxander.controlify.api.ControlifyApi;
 import dev.isxander.controlify.api.action.ActionAccessor;
 import dev.isxander.controlify.api.action.BuiltinActions;
+import dev.isxander.controlify.api.contextual.ContextualDomain;
+import dev.isxander.controlify.api.contextual.GuideInstance;
 import dev.isxander.controlify.api.controller.Controller;
 import dev.isxander.controlify.api.gui.font.ActionGlyphs;
 import dev.isxander.controlify.api.screenop.ScreenBehaviour;
@@ -10,33 +12,26 @@ import dev.isxander.controlify.api.screenop.ScreenContext;
 import dev.isxander.controlify.impl.controller.ControllerImpl;
 import me.flashyreese.mods.reeses_sodium_options.client.config.ReeseSodiumOptionsConfig;
 import me.flashyreese.mods.reeses_sodium_options.client.gui.SodiumVideoOptionsScreen;
-import me.flashyreese.mods.reeses_sodium_options.client.gui.control.ControlGuide;
-import me.flashyreese.mods.reeses_sodium_options.client.gui.control.ControlGuideProvider;
-import me.flashyreese.mods.reeses_sodium_options.client.gui.frame.tab.TabFrame;
 import me.flashyreese.mods.reeses_sodium_options.client.gui.widget.FlatButtonWidget;
 import net.minecraft.client.InputType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.navigation.ScreenDirection;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Optional;
 
 final class RsoOptionsScreenBehaviour implements ScreenBehaviour {
-    private static final int FOOTER_GUIDE_RIGHT_GAP = 8;
-
     private final ScreenContext<? extends SodiumVideoOptionsScreen> context;
     private final SodiumVideoOptionsScreen screen;
+    private final GuideInstance<RsoOptionsGuideContext> guide;
 
-    RsoOptionsScreenBehaviour(ScreenContext<? extends SodiumVideoOptionsScreen> context) {
+    RsoOptionsScreenBehaviour(ScreenContext<? extends SodiumVideoOptionsScreen> context, ContextualDomain<RsoOptionsGuideContext> guideDomain) {
         this.context = context;
         this.screen = context.screen();
+        this.guide = guideDomain.createGuideInstance(Minecraft.getInstance().font);
     }
 
     @Override
@@ -135,59 +130,8 @@ final class RsoOptionsScreenBehaviour implements ScreenBehaviour {
             return;
         }
 
-        TabFrame tabFrame = this.screen.rso$getTabFrame();
-        if (tabFrame == null) {
-            return;
-        }
-
-        FlatButtonWidget closeButton = this.screen.rso$getCloseButton();
-        if (closeButton == null) {
-            return;
-        }
-
-        int x = tabFrame.getX();
-        int availableWidth = this.footerButtonLimitX() - x;
-        if (availableWidth <= 0) {
-            return;
-        }
-
-        Optional<Component> hint = this.footerHint(controller, availableWidth);
-        if (hint.isEmpty()) {
-            return;
-        }
-
-        var font = Minecraft.getInstance().font;
-        int y = closeButton.getCenterY() - font.lineHeight / 2;
-
-        graphics.text(font, hint.get(), x, y, 0xFFFFFFFF);
-    }
-
-    private Optional<Component> footerHint(Controller controller, int availableWidth) {
-        List<Component> guides = new ArrayList<>();
-
-        GuiEventListener focusedLeaf = this.screen.rso$getFocusedLeaf();
-        if (focusedLeaf instanceof ControlGuideProvider guideProvider) {
-            guideProvider.controlGuides().stream()
-                    .map(guide -> this.guideComponent(controller, guide))
-                    .flatMap(Optional::stream)
-                    .forEach(guides::add);
-        }
-
-        if (this.screen.rso$getTabFrame() != null && this.screen.rso$getTabFrame().getTabs().size() > 1) {
-            this.guideComponent(controller, ControlGuide.previousTab(Component.translatable("rso.controller.guide.previous_tab"))).ifPresent(guides::add);
-            this.guideComponent(controller, ControlGuide.nextTab(Component.translatable("rso.controller.guide.next_tab"))).ifPresent(guides::add);
-        }
-
-        return this.fitGuides(guides, availableWidth);
-    }
-
-    private Optional<Component> guideComponent(Controller controller, ControlGuide guide) {
-        return switch (guide.input()) {
-            case PRESS -> actionGuide(controller, BuiltinActions.GUI_PRESS, guide.label());
-            case PREVIOUS_TAB -> actionGuide(controller, BuiltinActions.GUI_PREV_TAB, guide.label());
-            case NEXT_TAB -> actionGuide(controller, BuiltinActions.GUI_NEXT_TAB, guide.label());
-            case NAVIGATION_LEFT_RIGHT -> this.navigationLeftRightGuide(controller, guide.label());
-        };
+        this.guide.update(new RsoOptionsGuideContext(controller, this.screen));
+        this.guide.extractRenderState(graphics, true, true, 0);
     }
 
     private static Optional<Component> actionGuide(Controller controller, ActionAccessor action, Component label) {
@@ -195,60 +139,6 @@ final class RsoOptionsScreenBehaviour implements ScreenBehaviour {
                 .append(glyph)
                 .append(CommonComponents.SPACE)
                 .append(label));
-    }
-
-    private Optional<Component> navigationLeftRightGuide(Controller controller, Component label) {
-        Optional<Component> left = actionGlyph(controller, BuiltinActions.GUI_NAVI_LEFT);
-        Optional<Component> right = actionGlyph(controller, BuiltinActions.GUI_NAVI_RIGHT);
-        if (left.isEmpty() || right.isEmpty()) {
-            return Optional.empty();
-        }
-
-        return Optional.of(Component.empty()
-                .append(left.get())
-                .append(Component.literal("/"))
-                .append(right.get())
-                .append(CommonComponents.SPACE)
-                .append(label));
-    }
-
-    private Optional<Component> fitGuides(List<Component> guides, int availableWidth) {
-        var font = Minecraft.getInstance().font;
-        for (int count = guides.size(); count > 0; count--) {
-            Component hint = joinGuides(guides.subList(0, count));
-            if (font.width(hint) <= availableWidth) {
-                return Optional.of(hint);
-            }
-        }
-
-        return Optional.empty();
-    }
-
-    private static Component joinGuides(List<Component> guides) {
-        MutableComponent hint = Component.empty();
-        for (int i = 0; i < guides.size(); i++) {
-            if (i > 0) {
-                hint.append(CommonComponents.SPACE)
-                        .append(CommonComponents.SPACE)
-                        .append(CommonComponents.SPACE);
-            }
-
-            hint.append(guides.get(i));
-        }
-
-        return hint;
-    }
-
-    private int footerButtonLimitX() {
-        int limit = Integer.MAX_VALUE;
-        limit = Math.min(limit, buttonX(this.screen.rso$getUndoButton()));
-        limit = Math.min(limit, buttonX(this.screen.rso$getApplyButton()));
-        limit = Math.min(limit, buttonX(this.screen.rso$getCloseButton()));
-        return limit == Integer.MAX_VALUE ? this.screen.width : limit - FOOTER_GUIDE_RIGHT_GAP;
-    }
-
-    private static int buttonX(@Nullable FlatButtonWidget button) {
-        return button == null ? Integer.MAX_VALUE : button.getX();
     }
 
     private void decorateButton(@Nullable FlatButtonWidget button, ActionAccessor action) {
