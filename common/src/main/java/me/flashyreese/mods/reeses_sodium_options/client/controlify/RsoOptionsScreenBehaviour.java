@@ -10,20 +10,27 @@ import dev.isxander.controlify.api.gui.font.ActionGlyphs;
 import dev.isxander.controlify.api.screenop.ScreenBehaviour;
 import dev.isxander.controlify.api.screenop.ScreenContext;
 import dev.isxander.controlify.impl.controller.ControllerImpl;
+import dev.isxander.controlify.impl.gui.guide.GuideInstanceImpl;
 import me.flashyreese.mods.reeses_sodium_options.client.config.ReeseSodiumOptionsConfig;
 import me.flashyreese.mods.reeses_sodium_options.client.gui.SodiumVideoOptionsScreen;
+import me.flashyreese.mods.reeses_sodium_options.client.gui.frame.tab.TabFrame;
 import me.flashyreese.mods.reeses_sodium_options.client.gui.widget.FlatButtonWidget;
 import net.minecraft.client.InputType;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.ScreenDirection;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 import java.util.Optional;
 
 final class RsoOptionsScreenBehaviour implements ScreenBehaviour {
+    private static final int FOOTER_GUIDE_RIGHT_GAP = 8;
+    private static final Component FOOTER_GUIDE_SEPARATOR = Component.literal("   ");
+
     private final ScreenContext<? extends SodiumVideoOptionsScreen> context;
     private final SodiumVideoOptionsScreen screen;
     private final GuideInstance<RsoOptionsGuideContext> guide;
@@ -126,12 +133,57 @@ final class RsoOptionsScreenBehaviour implements ScreenBehaviour {
     public void extractRenderState(GuiGraphicsExtractor graphics, float tickDelta, Controller controller, Runnable next) {
         next.run();
 
-        if (this.screen.getPrompt() != null || !ReeseSodiumOptionsConfig.config().isControllerGuides() || !shouldShowGuides(controller)) {
+        if (this.screen.getPrompt() != null || !ReeseSodiumOptionsConfig.config().isControllerGuides()
+                || !shouldShowGuides(controller) || !(this.guide instanceof GuideInstanceImpl<?> resolvedGuide)) {
+            return;
+        }
+
+        TabFrame tabFrame = this.screen.rso$getTabFrame();
+        FlatButtonWidget closeButton = this.screen.rso$getCloseButton();
+        if (tabFrame == null || closeButton == null) {
+            return;
+        }
+
+        int x = tabFrame.getX();
+        int firstButtonX = Math.min(closeButton.getX(),
+                Math.min(buttonX(this.screen.rso$getApplyButton()), buttonX(this.screen.rso$getUndoButton())));
+        int availableWidth = firstButtonX - x - FOOTER_GUIDE_RIGHT_GAP;
+        if (availableWidth <= 0) {
             return;
         }
 
         this.guide.update(new RsoOptionsGuideContext(controller, this.screen));
-        this.guide.extractRenderState(graphics, true, true, 0);
+        Font font = Minecraft.getInstance().font;
+        Component footer = fitGuides(resolvedGuide, font, availableWidth);
+        if (footer != null) {
+            int y = closeButton.getCenterY() - font.lineHeight / 2;
+            graphics.text(font, footer, x, y, 0xFFFFFFFF);
+        }
+    }
+
+    private static @Nullable Component fitGuides(GuideInstanceImpl<?> guide, Font font, int availableWidth) {
+        var footer = Component.empty();
+        int separatorWidth = font.width(FOOTER_GUIDE_SEPARATOR);
+        int usedWidth = 0;
+
+        for (var side : List.of(guide.leftGuides(), guide.rightGuides())) {
+            for (var line : side.lines()) {
+                int gap = usedWidth == 0 ? 0 : separatorWidth;
+                if (usedWidth + gap + line.width() > availableWidth) {
+                    return usedWidth == 0 ? null : footer;
+                }
+                if (gap > 0) {
+                    footer.append(FOOTER_GUIDE_SEPARATOR);
+                }
+                footer.append(line.text());
+                usedWidth += gap + line.width();
+            }
+        }
+        return usedWidth == 0 ? null : footer;
+    }
+
+    private static int buttonX(@Nullable FlatButtonWidget button) {
+        return button == null ? Integer.MAX_VALUE : button.getX();
     }
 
     private static Optional<Component> actionGuide(Controller controller, ActionAccessor action, Component label) {
