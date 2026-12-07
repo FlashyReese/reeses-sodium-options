@@ -18,9 +18,8 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
+import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
-
-import java.util.List;
 
 final class IntegerSliderOptionRow extends AbstractOptionRow {
     private static final int SLIDER_WIDTH = 90;
@@ -61,14 +60,12 @@ final class IntegerSliderOptionRow extends AbstractOptionRow {
     }
 
     @Override
-    public List<ControlGuide> controlGuides() {
+    public @Nullable ControlGuide controlGuide() {
         if (!this.canShowControlGuide()) {
-            return List.of();
+            return null;
         }
 
-        return this.editMode
-                ? List.of(ControlGuide.navigationLeftRight(Component.translatable("rso.controller.guide.adjust_value")), ControlGuide.press(Component.translatable("rso.controller.guide.done")))
-                : List.of(ControlGuide.press(Component.translatable("rso.controller.guide.edit_slider")));
+        return this.editMode ? ControlGuide.EDITING_SLIDER : ControlGuide.SLIDER;
     }
 
     @Override

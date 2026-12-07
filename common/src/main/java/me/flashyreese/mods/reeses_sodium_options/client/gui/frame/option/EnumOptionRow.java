@@ -14,8 +14,7 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-
-import java.util.List;
+import org.jetbrains.annotations.Nullable;
 
 final class EnumOptionRow<E extends Enum<E>> extends AbstractOptionRow {
     private static final int MAX_CONTENT_WIDTH = 70;
@@ -38,8 +37,8 @@ final class EnumOptionRow<E extends Enum<E>> extends AbstractOptionRow {
     }
 
     @Override
-    public List<ControlGuide> controlGuides() {
-        return this.canShowControlGuide() ? List.of(ControlGuide.press(Component.translatable("rso.controller.guide.next_value"))) : List.of();
+    public @Nullable ControlGuide controlGuide() {
+        return this.canShowControlGuide() ? ControlGuide.ENUM_OPTION : null;
     }
 
     @Override

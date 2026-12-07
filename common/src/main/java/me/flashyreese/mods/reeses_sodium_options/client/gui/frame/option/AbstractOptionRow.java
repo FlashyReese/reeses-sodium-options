@@ -245,8 +245,8 @@ abstract class AbstractOptionRow extends BaseWidget implements ContainerEventHan
     }
 
     @Override
-    public List<ControlGuide> controlGuides() {
-        return List.of();
+    public @Nullable ControlGuide controlGuide() {
+        return null;
     }
 
     protected boolean canShowControlGuide() {
