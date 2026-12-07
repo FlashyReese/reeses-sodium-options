@@ -19,8 +19,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
-import java.util.List;
-
 public class LabelWidget extends BaseWidget implements ControlGuideProvider {
     private static final int TEXT_PADDING = 5;
     private static final int CHEVRON_GAP = 4;
@@ -61,12 +59,12 @@ public class LabelWidget extends BaseWidget implements ControlGuideProvider {
     }
 
     @Override
-    public List<ControlGuide> controlGuides() {
+    public @Nullable ControlGuide controlGuide() {
         if (this.onToggle == null || !this.isFocused()) {
-            return List.of();
+            return null;
         }
 
-        return List.of(ControlGuide.press(Component.translatable(this.collapsed ? "rso.controller.guide.expand" : "rso.controller.guide.collapse")));
+        return this.collapsed ? ControlGuide.COLLAPSED_LABEL : ControlGuide.EXPANDED_LABEL;
     }
 
     @Override

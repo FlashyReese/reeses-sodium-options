@@ -9,7 +9,7 @@ val MINECRAFT_VERSION = "26.2"
 val NEOFORGE_VERSION = "26.2.0.95"
 val FABRIC_LOADER_VERSION = "0.20.1"
 val FABRIC_API_VERSION = "0.161.0+26.2"
-val CONTROLIFY_VERSION = "3.5.3+mc26.2"
+val CONTROLIFY_VERSION = "4.0.0-beta.1+mc26.2"
 val CONTROLIFY_ENABLED = providers.gradleProperty("rso.enableControlify")
     .map { it.toBoolean() }
     .orElse(true)
@@ -18,7 +18,7 @@ val CONTROLIFY_ENABLED = providers.gradleProperty("rso.enableControlify")
 // https://semver.org/
 val MAVEN_GROUP = providers.gradleProperty("maven_group").get()
 val ARCHIVE_NAME = providers.gradleProperty("archives_name").get()
-val MOD_VERSION = "2.2.7-beta.1"
+val MOD_VERSION = "2.2.7-beta.2"
 val SODIUM_VERSION = "0.9.4-beta.1+mc26.2"
 
 extra["MINECRAFT_VERSION"] = MINECRAFT_VERSION
