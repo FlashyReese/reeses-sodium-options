@@ -188,9 +188,9 @@ public class PageFrame extends AbstractFrame {
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, delta);
-        this.tooltipController.render(guiGraphics, this.optionRows, mouseX, mouseY);
+    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
+        this.tooltipController.render(guiGraphics, this.optionRows, guiGraphics.mouseX(), guiGraphics.mouseY());
     }
 
     private GuiTheme optionRowTheme() {

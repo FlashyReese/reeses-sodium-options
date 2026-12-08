@@ -114,8 +114,8 @@ public class TabHeaderWidget extends BaseWidget {
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
-        this.hovered = this.action != null && this.isMouseOver(i, j);
+    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics) {
+        this.hovered = this.action != null && this.isMouseOver(guiGraphics.mouseX(), guiGraphics.mouseY());
         this.applyScissor(guiGraphics, this.getX(), this.getY(), this.getWidth(), this.getHeight(), () -> {
             int primaryTextColor = this.primaryTextColor();
             int secondaryTextColor = this.secondaryTextColor();

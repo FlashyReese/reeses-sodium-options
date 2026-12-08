@@ -36,7 +36,7 @@ final class UnsupportedOptionRow extends AbstractOptionRow {
     }
 
     @Override
-    protected void renderControl(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
+    protected void renderControl(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
     }
 
     @Override

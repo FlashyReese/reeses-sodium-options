@@ -36,7 +36,7 @@ final class ExternalButtonOptionRow extends AbstractOptionRow {
     }
 
     @Override
-    protected void renderControl(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
+    protected void renderControl(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
         Component text = this.buttonText();
         int x = this.rightAlignedControlX(this.font.width(text));
         int y = this.centeredTextY();

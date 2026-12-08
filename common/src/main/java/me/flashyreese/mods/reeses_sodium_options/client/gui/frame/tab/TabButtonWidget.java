@@ -39,8 +39,8 @@ final class TabButtonWidget extends BaseWidget {
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
-        this.hovered = this.isMouseOver(mouseX, mouseY);
+    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics) {
+        this.hovered = this.isMouseOver(guiGraphics.mouseX(), guiGraphics.mouseY());
         this.drawRect(guiGraphics, this.getX(), this.getY(), this.getLimitX(), this.getLimitY(), this.backgroundColor());
 
         Component label = this.tab.getTitle();

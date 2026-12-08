@@ -13,6 +13,7 @@ import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
@@ -125,7 +126,7 @@ public abstract class BaseWidget implements Renderable, GuiEventListener, Narrat
     }
 
     @Override
-    public @NonNull NarrationPriority narrationPriority() {
+    public @NonNull NarrationPriority narrationPriority(NarrationTrigger trigger) {
         if (this.isFocused()) {
             return NarrationPriority.FOCUSED;
         }
@@ -188,7 +189,7 @@ public abstract class BaseWidget implements Renderable, GuiEventListener, Narrat
     protected void playClickSound() {
         Minecraft.getInstance()
                 .getSoundManager()
-                .play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.0F));
+                .play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
     }
 
     protected String truncateTextToFit(String text, int maxWidth) {

@@ -129,13 +129,13 @@ public abstract class AbstractFrame extends BaseWidget implements ContainerEvent
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor drawContext, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(@NotNull GuiGraphicsExtractor drawContext) {
         if (this.renderOutline) {
             this.drawBorder(drawContext, this.getX(), this.getY(), this.getLimitX(), this.getLimitY(), 0xFFAAAAAA);
         }
         for (GuiEventListener child : this.children) {
             if (child instanceof Renderable renderable) {
-                renderable.extractRenderState(drawContext, mouseX, mouseY, delta);
+                renderable.extractRenderState(drawContext);
             }
         }
     }

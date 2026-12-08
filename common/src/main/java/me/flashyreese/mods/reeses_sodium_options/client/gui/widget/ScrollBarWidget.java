@@ -12,7 +12,6 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
@@ -72,7 +71,7 @@ public class ScrollBarWidget extends BaseWidget {
 
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(@NonNull GuiGraphicsExtractor guiGraphics) {
         this.drawBorder(guiGraphics, this.getX(), this.getY(), this.getLimitX(), this.getLimitY(), 0xFFAAAAAA);
         this.drawRect(guiGraphics, this.scrollThumb.x(), this.scrollThumb.y(), this.scrollThumb.getLimitX(), this.scrollThumb.getLimitY(), 0xFFAAAAAA);
         if (this.shouldRenderFocusBorder()) {
@@ -133,7 +132,7 @@ public class ScrollBarWidget extends BaseWidget {
     }
 
     public void setOffset(int value) {
-        this.offset = Mth.clamp(value, 0, this.maxContentOffset);
+        this.offset = Math.clamp(value, 0, this.maxContentOffset);
         this.updateThumbLocation();
         this.offsetChangeListener.accept(this.offset);
     }

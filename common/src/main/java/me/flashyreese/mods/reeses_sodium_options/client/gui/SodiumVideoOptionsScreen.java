@@ -331,11 +331,13 @@ public class SodiumVideoOptionsScreen extends Screen implements ScreenPromptable
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics) {
         this.updateControls();
-        super.extractRenderState(guiGraphics, this.prompt != null ? -1 : mouseX, this.prompt != null ? -1 : mouseY, delta);
-        if (this.prompt != null) {
-            this.prompt.extractRenderState(guiGraphics, mouseX, mouseY, delta);
+        if (this.prompt == null) {
+            super.extractRenderState(guiGraphics);
+        } else {
+            guiGraphics.extractWithoutMouse(() -> super.extractRenderState(guiGraphics));
+            this.prompt.extractRenderState(guiGraphics);
         }
     }
 
@@ -710,13 +712,13 @@ public class SodiumVideoOptionsScreen extends Screen implements ScreenPromptable
     public boolean rso$handleControllerBack() {
         BaseWidget.setKeyboardFocusVisible(true);
 
-        return this.keyPressed(new KeyEvent(InputConstants.KEY_ESCAPE, SDLKeycode.SDLK_ESCAPE, 0));
+        return this.keyPressed(new KeyEvent(InputConstants.KEY_ESCAPE, SDLKeycode.SDLK_ESCAPE, 0, false));
     }
 
     public boolean rso$handleControllerPress() {
         BaseWidget.setKeyboardFocusVisible(true);
 
-        return this.keyPressed(new KeyEvent(InputConstants.KEY_RETURN, InputConstants.KEYCODE_RETURN, 0));
+        return this.keyPressed(new KeyEvent(InputConstants.KEY_RETURN, InputConstants.KEYCODE_RETURN, 0, false));
     }
 
     public void rso$afterControllerInput(@Nullable String previousTabKey) {
@@ -840,10 +842,10 @@ public class SodiumVideoOptionsScreen extends Screen implements ScreenPromptable
 
     private static KeyEvent keyEventForDirection(ScreenDirection direction) {
         return switch (direction) {
-            case LEFT -> new KeyEvent(InputConstants.KEY_LEFT, InputConstants.KEYCODE_LEFT, 0);
-            case RIGHT -> new KeyEvent(InputConstants.KEY_RIGHT, InputConstants.KEYCODE_RIGHT, 0);
-            case UP -> new KeyEvent(InputConstants.KEY_UP, InputConstants.KEYCODE_UP, 0);
-            case DOWN -> new KeyEvent(InputConstants.KEY_DOWN, InputConstants.KEYCODE_DOWN, 0);
+            case LEFT -> new KeyEvent(InputConstants.KEY_LEFT, InputConstants.KEYCODE_LEFT, 0, false);
+            case RIGHT -> new KeyEvent(InputConstants.KEY_RIGHT, InputConstants.KEYCODE_RIGHT, 0, false);
+            case UP -> new KeyEvent(InputConstants.KEY_UP, InputConstants.KEYCODE_UP, 0, false);
+            case DOWN -> new KeyEvent(InputConstants.KEY_DOWN, InputConstants.KEYCODE_DOWN, 0, false);
         };
     }
 
