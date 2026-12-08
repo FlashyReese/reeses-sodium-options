@@ -26,6 +26,7 @@ import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.ChatFormatting;
@@ -75,7 +76,7 @@ abstract class AbstractOptionRow extends BaseWidget implements ContainerEventHan
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(@NonNull GuiGraphicsExtractor guiGraphics) {
         if (this.statefulOption != null) {
             // Collapse no-op changes (validated value back to applied) so change tracking stays
             // accurate. Done here as an explicit per-frame step rather than inside isActive/canUndo,
@@ -88,9 +89,11 @@ abstract class AbstractOptionRow extends BaseWidget implements ContainerEventHan
             this.actionButtons.releaseLayoutHold();
         }
 
-        this.prepareRender(mouseX, mouseY, delta);
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        this.prepareRender(mouseX, mouseY);
         this.renderRow(guiGraphics, mouseX, mouseY);
-        this.renderControl(guiGraphics, mouseX, mouseY, delta);
+        this.renderControl(guiGraphics, mouseX, mouseY);
         this.actionButtons.render(guiGraphics, mouseX, mouseY);
     }
 
@@ -155,7 +158,7 @@ abstract class AbstractOptionRow extends BaseWidget implements ContainerEventHan
     }
 
     @Override
-    public @NonNull NarrationPriority narrationPriority() {
+    public @NonNull NarrationPriority narrationPriority(NarrationTrigger trigger) {
         if (this.rowFocused) {
             return NarrationPriority.FOCUSED;
         }
@@ -274,7 +277,7 @@ abstract class AbstractOptionRow extends BaseWidget implements ContainerEventHan
         }
     }
 
-    protected void prepareRender(int mouseX, int mouseY, float delta) {
+    protected void prepareRender(int mouseX, int mouseY) {
     }
 
     protected void releaseMouseHold() {
@@ -314,7 +317,7 @@ abstract class AbstractOptionRow extends BaseWidget implements ContainerEventHan
 
     protected abstract int controlContentWidth();
 
-    protected abstract void renderControl(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta);
+    protected abstract void renderControl(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY);
 
     protected abstract boolean activateControl();
 

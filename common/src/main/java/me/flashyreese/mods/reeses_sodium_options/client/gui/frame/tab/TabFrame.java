@@ -115,21 +115,21 @@ public class TabFrame extends AbstractFrame {
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics) {
         LayoutBounds frameDim = this.getFrameDim();
         AbstractFrame selectedFrame = this.tabSelection.selectedFrame();
         BaseWidget scrollBar = this.tabRail.scrollBar();
         this.applyScissor(guiGraphics, frameDim.x(), frameDim.y(), frameDim.width(), frameDim.height(), () -> {
             for (GuiEventListener child : this.children) {
                 if (child != selectedFrame && child != scrollBar && child instanceof Renderable renderable) {
-                    renderable.extractRenderState(guiGraphics, mouseX, mouseY, delta);
+                    renderable.extractRenderState(guiGraphics);
                 }
             }
         });
         if (selectedFrame != null) {
-            selectedFrame.extractRenderState(guiGraphics, mouseX, mouseY, delta);
+            selectedFrame.extractRenderState(guiGraphics);
         }
-        this.tabRail.extractScrollBar(guiGraphics, mouseX, mouseY, delta);
+        this.tabRail.extractScrollBar(guiGraphics);
     }
 
     @Override

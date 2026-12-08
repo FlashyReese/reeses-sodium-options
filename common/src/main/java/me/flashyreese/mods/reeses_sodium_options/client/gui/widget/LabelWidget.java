@@ -69,7 +69,7 @@ public class LabelWidget extends BaseWidget implements ControlGuideProvider {
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics) {
         if (this.onToggle == null) {
             int textWidth = this.getStringWidth(this.text);
             int x = this.getCenterX() - (textWidth / 2);
@@ -77,7 +77,7 @@ public class LabelWidget extends BaseWidget implements ControlGuideProvider {
             return;
         }
 
-        this.hovered = this.isMouseOver(mouseX, mouseY);
+        this.hovered = this.isMouseOver(guiGraphics.mouseX(), guiGraphics.mouseY());
         if (this.theme != null) {
             this.drawRect(guiGraphics, this.getX(), this.getY(), this.getLimitX(), this.getLimitY(), this.hovered ? this.theme.bgHighlight : this.theme.bgDefault);
         }

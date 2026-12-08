@@ -12,4 +12,5 @@ pluginManagement {
 
 include("common")
 include("fabric")
-include("neoforge")
+// NeoForge is disabled for the Fabric-only Sodium release on 26.4 RC2.
+// include("neoforge")

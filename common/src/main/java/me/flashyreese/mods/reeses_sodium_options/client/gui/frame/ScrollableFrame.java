@@ -122,23 +122,23 @@ public class ScrollableFrame extends AbstractFrame {
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics) {
         if (this.scrollLayout.hasScrollBars()) {
             if (this.renderOutline) {
                 this.drawBorder(guiGraphics, this.getFrameDim().x(), this.getFrameDim().y(), this.getFrameDim().getLimitX(), this.getFrameDim().getLimitY(), 0xFFAAAAAA);
             }
             LayoutBounds viewport = this.scrollLayout.viewport();
-            this.applyScissor(guiGraphics, viewport.x(), viewport.y(), viewport.width(), viewport.height(), () -> super.extractRenderState(guiGraphics, mouseX, mouseY, delta));
+            this.applyScissor(guiGraphics, viewport.x(), viewport.y(), viewport.width(), viewport.height(), () -> super.extractRenderState(guiGraphics));
         } else {
-            super.extractRenderState(guiGraphics, mouseX, mouseY, delta);
+            super.extractRenderState(guiGraphics);
         }
 
         if (this.scrollLayout.canScrollHorizontal()) {
-            this.horizontalScrollBar.extractRenderState(guiGraphics, mouseX, mouseY, delta);
+            this.horizontalScrollBar.extractRenderState(guiGraphics);
         }
 
         if (this.scrollLayout.canScrollVertical()) {
-            this.verticalScrollBar.extractRenderState(guiGraphics, mouseX, mouseY, delta);
+            this.verticalScrollBar.extractRenderState(guiGraphics);
         }
     }
 

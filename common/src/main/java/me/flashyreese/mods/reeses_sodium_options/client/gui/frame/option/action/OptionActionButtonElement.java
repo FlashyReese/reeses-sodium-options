@@ -13,6 +13,7 @@ import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
@@ -158,7 +159,7 @@ final class OptionActionButtonElement implements GuiEventListener, NarratableEnt
     }
 
     @Override
-    public @NonNull NarrationPriority narrationPriority() {
+    public @NonNull NarrationPriority narrationPriority(NarrationTrigger trigger) {
         if (this.focused) {
             return NarrationPriority.FOCUSED;
         }

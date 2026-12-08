@@ -43,14 +43,14 @@ public class SearchTextFieldWidget extends TextFieldWidget {
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, delta);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
         if (!this.showClearButton()) {
             return;
         }
 
         LayoutBounds buttonBounds = this.clearButtonBounds();
-        boolean hovered = buttonBounds.contains(mouseX, mouseY);
+        boolean hovered = buttonBounds.contains(guiGraphics.mouseX(), guiGraphics.mouseY());
         if (hovered) {
             this.drawRect(guiGraphics, buttonBounds.x(), buttonBounds.y(), buttonBounds.getLimitX(), buttonBounds.getLimitY(), GuiThemes.DEFAULT_BUTTON.bgHighlight);
         }

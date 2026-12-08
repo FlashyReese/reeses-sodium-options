@@ -46,12 +46,12 @@ public class FlatButtonWidget extends BaseWidget {
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics) {
         if (!this.visible) {
             return;
         }
 
-        this.hovered = this.isMouseOver(mouseX, mouseY);
+        this.hovered = this.isMouseOver(guiGraphics.mouseX(), guiGraphics.mouseY());
         if (this.drawBackground) {
             this.drawRect(guiGraphics, this.getX(), this.getY(), this.getLimitX(), this.getLimitY(), this.backgroundColor());
         }

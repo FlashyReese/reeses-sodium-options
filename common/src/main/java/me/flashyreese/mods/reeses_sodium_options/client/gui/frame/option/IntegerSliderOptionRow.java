@@ -17,7 +17,6 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
@@ -47,7 +46,7 @@ final class IntegerSliderOptionRow extends AbstractOptionRow {
     }
 
     @Override
-    protected void prepareRender(int mouseX, int mouseY, float delta) {
+    protected void prepareRender(int mouseX, int mouseY) {
         boolean canDrawSlider = this.option.isEnabled() && !this.option.shouldHideControl();
         this.drawSlider = canDrawSlider && (this.isMouseOverRow(mouseX, mouseY) || this.isRowFocused() || this.sliderHeld);
         int valueWidth = this.valueWidth();
@@ -69,7 +68,7 @@ final class IntegerSliderOptionRow extends AbstractOptionRow {
     }
 
     @Override
-    protected void renderControl(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
+    protected void renderControl(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
         if (this.option.shouldHideControl()) {
             return;
         }
@@ -271,7 +270,7 @@ final class IntegerSliderOptionRow extends AbstractOptionRow {
             return 0.0D;
         }
 
-        return Mth.clamp((double) (value - min) / (double) (max - min), 0.0D, 1.0D);
+        return Math.clamp((double) (value - min) / (double) (max - min), 0.0D, 1.0D);
     }
 
     private int valueForThumbPosition() {
@@ -280,11 +279,11 @@ final class IntegerSliderOptionRow extends AbstractOptionRow {
         int min = validator.min();
         int max = validator.max();
 
-        return Mth.clamp(min + step * (int) Math.round(this.thumbPosition * (max - min) / (double) step), min, max);
+        return Math.clamp(min + step * (int) Math.round(this.thumbPosition * (max - min) / (double) step), min, max);
     }
 
     private void setValueFromMouse(double mouseX) {
-        this.thumbPosition = Mth.clamp((mouseX - this.sliderX()) / (double) SLIDER_WIDTH, 0.0D, 1.0D);
+        this.thumbPosition = Math.clamp((mouseX - this.sliderX()) / (double) SLIDER_WIDTH, 0.0D, 1.0D);
         this.option.modifyValue(this.valueForThumbPosition());
     }
 
@@ -295,7 +294,7 @@ final class IntegerSliderOptionRow extends AbstractOptionRow {
 
         SteppedValidator validator = this.option.getSteppedValidator();
         int value = this.option.getValidatedValue();
-        int nextValue = Mth.clamp(value + validator.step() * direction, validator.min(), validator.max());
+        int nextValue = Math.clamp(value + validator.step() * direction, validator.min(), validator.max());
 
         if (nextValue == value) {
             return false;

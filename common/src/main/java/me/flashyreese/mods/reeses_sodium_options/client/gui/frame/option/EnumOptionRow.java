@@ -42,7 +42,7 @@ final class EnumOptionRow<E extends Enum<E>> extends AbstractOptionRow {
     }
 
     @Override
-    protected void renderControl(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
+    protected void renderControl(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
         if (this.option.shouldHideControl()) {
             return;
         }

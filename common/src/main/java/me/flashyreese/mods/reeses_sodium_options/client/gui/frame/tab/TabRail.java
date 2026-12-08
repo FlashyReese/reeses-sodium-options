@@ -168,9 +168,9 @@ final class TabRail {
         this.scrollBar.setOffset(ScrollFrameLayout.scrollIntoViewOffset(frameDim, widgetDim, this.scrollBar.getOffset()));
     }
 
-    void extractScrollBar(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
+    void extractScrollBar(GuiGraphicsExtractor guiGraphics) {
         if (this.canScroll) {
-            this.scrollBar.extractRenderState(guiGraphics, mouseX, mouseY, delta);
+            this.scrollBar.extractRenderState(guiGraphics);
         }
     }
 

@@ -10,13 +10,13 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.FormattedCharSequence;
@@ -72,7 +72,7 @@ public class TextFieldWidget extends BaseWidget implements ControlGuideProvider 
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics) {
         if (!this.isVisible()) {
             return;
         }
@@ -111,7 +111,7 @@ public class TextFieldWidget extends BaseWidget implements ControlGuideProvider 
         // Cursor
         if (this.isFocused()) {
             int color = ((int) (this.currentCursorAlpha * 255) << 24) | 0x00D0D0D0;
-            guiGraphics.fill(RenderPipelines.GUI, cursorX, textStartY - 1, cursorX + 1, textStartY + 1 + this.font.lineHeight, color);
+            guiGraphics.fill(GuiPipeline.DEFAULT, cursorX, textStartY - 1, cursorX + 1, textStartY + 1 + this.font.lineHeight, color);
         }
         if (this.canConsumeTextInput()) {
             Minecraft.getInstance().textInputManager().setTextInputArea(cursorX, textStartY, cursorX + 1, textStartY + this.font.lineHeight + 1);
@@ -152,7 +152,7 @@ public class TextFieldWidget extends BaseWidget implements ControlGuideProvider 
         if (startX > this.getX() + this.getWidth()) {
             startX = this.getX() + this.getWidth();
         }
-        guiGraphics.fill(RenderPipelines.GUI_TEXT_HIGHLIGHT, startX, startY, endX, endY, GuiThemes.SELECTED_UNDERLINE);
+        guiGraphics.fill(GuiPipeline.TEXT_HIGHLIGHT, startX, startY, endX, endY, GuiThemes.SELECTED_UNDERLINE);
     }
 
     private static FormattedCharSequence formatted(String text) {
@@ -185,7 +185,7 @@ public class TextFieldWidget extends BaseWidget implements ControlGuideProvider 
         }
 
         this.setFocused(true);
-        return this.keyPressed(new KeyEvent(scancode, keycode, modifiers));
+        return this.keyPressed(new KeyEvent(scancode, keycode, modifiers, false));
     }
 
     public boolean rso$moveCursor(int amount) {
@@ -342,7 +342,7 @@ public class TextFieldWidget extends BaseWidget implements ControlGuideProvider 
     }
 
     public void setSelectionStart(int cursor) {
-        this.selectionStart = Mth.clamp(cursor, 0, this.text.length());
+        this.selectionStart = Math.clamp(cursor, 0, this.text.length());
     }
 
     public void setCursorToStart() {
@@ -355,7 +355,7 @@ public class TextFieldWidget extends BaseWidget implements ControlGuideProvider 
 
     public void setSelectionEnd(int index) {
         int textLength = this.text.length();
-        this.selectionEnd = Mth.clamp(index, 0, textLength);
+        this.selectionEnd = Math.clamp(index, 0, textLength);
         if (this.firstCharacterIndex > textLength) {
             this.firstCharacterIndex = textLength;
         }
@@ -373,7 +373,7 @@ public class TextFieldWidget extends BaseWidget implements ControlGuideProvider 
             this.firstCharacterIndex -= this.firstCharacterIndex - this.selectionEnd;
         }
 
-        this.firstCharacterIndex = Mth.clamp(this.firstCharacterIndex, 0, textLength);
+        this.firstCharacterIndex = Math.clamp(this.firstCharacterIndex, 0, textLength);
     }
 
     public boolean isActive() {

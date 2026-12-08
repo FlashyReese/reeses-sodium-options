@@ -4,7 +4,7 @@ import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import me.flashyreese.mods.reeses_sodium_options.client.gui.layout.LayoutBounds;
 import me.flashyreese.mods.reeses_sodium_options.client.gui.widget.BaseWidget;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 
 final class OptionActionButtonRenderer {
@@ -33,7 +33,7 @@ final class OptionActionButtonRenderer {
 
         int iconX = buttonBounds.getCenterX() - ICON_SIZE / 2;
         int iconY = buttonBounds.getCenterY() - ICON_SIZE / 2;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, icon, iconX, iconY, 0.0F, 0.0F, ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE, active ? ICON_COLOR : ICON_COLOR_DISABLED);
+        guiGraphics.blit(GuiPipeline.TEXTURED, icon, iconX, iconY, 0.0F, 0.0F, ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE, active ? ICON_COLOR : ICON_COLOR_DISABLED);
 
         if (hovered) {
             guiGraphics.requestCursor(CursorTypes.POINTING_HAND);
