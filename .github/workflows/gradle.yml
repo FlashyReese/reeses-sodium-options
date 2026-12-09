@@ -24,8 +24,8 @@ jobs:
         with:
           name: 'RSO Fabric Artifacts'
           path: fabric/build/libs
-#      - name: Upload Build Artifacts - NeoForge
-#        uses: actions/upload-artifact@v7.0.2
-#        with:
-#          name: 'RSO NeoForge Artifacts'
-#          path: neoforge/build/libs
+      - name: Upload Build Artifacts - NeoForge
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: 'RSO NeoForge Artifacts'
+          path: neoforge/build/libs
