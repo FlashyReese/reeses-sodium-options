@@ -47,7 +47,7 @@
     }
   },
   "depends": {
-    "minecraft": "=26.4-rc.2",
+    "minecraft": "~26.4",
     "sodium": "=${sodium_version}"
   },
   "breaks": {

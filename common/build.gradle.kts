@@ -18,8 +18,7 @@ val CONTROLIFY_LOADER_ATTRIBUTE = Attribute.of("io.github.mcgradleconventions.lo
 
 architectury {
     common(
-        "fabric",
-        // "neoforge",
+        "fabric", "neoforge",
     )
     injectInjectables = false
 }
