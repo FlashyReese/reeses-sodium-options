@@ -33,6 +33,7 @@ public class ScrollBarWidget extends BaseWidget {
     private final Consumer<Integer> offsetChangeListener;
     private final LayoutBounds extraScrollArea;
     private int offset = 0;
+    private double scrollRemainder;
     private boolean isDragging;
     private LayoutBounds scrollThumb = null;
     private int scrollThumbClickOffset;
@@ -121,7 +122,12 @@ public class ScrollBarWidget extends BaseWidget {
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
         if (this.isMouseOver(mouseX, mouseY) || this.extraScrollArea != null && this.extraScrollArea.contains(mouseX, mouseY)) {
-            this.setOffset(this.offset - (int) verticalAmount * SCROLL_STEP);
+            double preciseOffset = Math.clamp(this.offset + this.scrollRemainder - verticalAmount * SCROLL_STEP, 0, this.maxContentOffset);
+            int nextOffset = (int) Math.round(preciseOffset);
+            if (nextOffset != this.offset) {
+                this.setOffset(nextOffset);
+            }
+            this.scrollRemainder = preciseOffset - nextOffset;
             return true;
         }
         return false;
@@ -133,6 +139,7 @@ public class ScrollBarWidget extends BaseWidget {
 
     public void setOffset(int value) {
         this.offset = Math.clamp(value, 0, this.maxContentOffset);
+        this.scrollRemainder = 0;
         this.updateThumbLocation();
         this.offsetChangeListener.accept(this.offset);
     }
