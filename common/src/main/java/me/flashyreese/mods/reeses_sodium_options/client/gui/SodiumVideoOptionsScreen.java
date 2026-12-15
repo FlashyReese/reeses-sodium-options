@@ -69,11 +69,14 @@ public class SodiumVideoOptionsScreen extends Screen implements ScreenPromptable
 
     static {
         DONATION_PROMPT_MESSAGE = List.of(
-                FormattedText.composite(Component.literal("Hello!")),
-                FormattedText.composite(Component.literal("It seems that you've been enjoying "), Component.literal("Sodium").withColor(0x27eb92), Component.literal(", the free and open-source optimization mod for Minecraft.")),
-                FormattedText.composite(Component.literal("Mods like these are complex. They require "), Component.literal("thousands of hours").withColor(0xff6e00), Component.literal(" of development, debugging, and tuning to create the experience that players have come to expect.")),
-                FormattedText.composite(Component.literal("If you'd like to show your token of appreciation, and support the development of our mod in the process, then consider "), Component.literal("buying us a coffee").withColor(0xed49ce), Component.literal(".")),
-                FormattedText.composite(Component.literal("And thanks again for using our mod! We hope it helps you (and your computer.)"))
+                FormattedText.composite(Component.translatable("rso.donation_prompt.greeting")),
+                FormattedText.composite(Component.translatable("rso.donation_prompt.intro",
+                        Component.literal("Sodium").withColor(0x27eb92))),
+                FormattedText.composite(Component.translatable("rso.donation_prompt.effort",
+                        Component.translatable("rso.donation_prompt.effort.highlight").withColor(0xff6e00))),
+                FormattedText.composite(Component.translatable("rso.donation_prompt.support",
+                        Component.translatable("rso.donation_prompt.support.highlight").withColor(0xed49ce))),
+                FormattedText.composite(Component.translatable("rso.donation_prompt.thanks"))
         );
     }
 
@@ -91,7 +94,7 @@ public class SodiumVideoOptionsScreen extends Screen implements ScreenPromptable
     private @Nullable ScreenDirection lastArrowDirection;
 
     public SodiumVideoOptionsScreen(Screen prev) {
-        super(Component.literal("Reese's Sodium Menu"));
+        super(Component.translatable("rso.screen.title"));
         this.prevScreen = prev;
         this.uiState = SHARED_UI_STATE;
 
@@ -165,7 +168,7 @@ public class SodiumVideoOptionsScreen extends Screen implements ScreenPromptable
 
     private void openDonationPrompt(SodiumOptions options) {
         var prompt = new ScreenPrompt(this, DONATION_PROMPT_MESSAGE, 320, 190,
-                new ScreenPrompt.Action(Component.literal("Buy us a coffee"), this::openDonationPage));
+                new ScreenPrompt.Action(Component.translatable("rso.donation_prompt.action"), this::openDonationPage));
         prompt.setFocused(true);
 
         options.notifications.hasSeenDonationPrompt = true;
