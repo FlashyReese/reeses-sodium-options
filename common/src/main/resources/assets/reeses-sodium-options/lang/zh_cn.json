@@ -84,6 +84,8 @@
   "rso.options.always_show_action_buttons.tooltip": "当启用叠加层时，保持重置和撤消按钮可见，将不可用的操作显示为禁用",
   "rso.options.support_project.name": "在 Ko-fi 上支持该项目",
   "rso.options.support_project.tooltip": "在浏览器上打开作者的 Ko-fi 页面",
+  "rso.options.other_projects.name": "查看作者的其他项目",
+  "rso.options.other_projects.tooltip": "在浏览器中打开 https://flashyreese.me/projects",
   "rso.options.value.milliseconds": "%s ms",
   "rso.options.value.results": "%s 个结果",
   "modmenu.summaryTranslation.reeses-sodium-options": "取代 Sodium 的选项屏幕",
