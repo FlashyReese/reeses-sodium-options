@@ -10,6 +10,7 @@ plugins {
 }
 
 val MINECRAFT_VERSION = rootProject.extra["MINECRAFT_VERSION"] as String
+val MINECRAFT_VERSION_RANGE = rootProject.extra["NEOFORGE_MINECRAFT_VERSION_RANGE"] as String
 val NEOFORGE_VERSION = rootProject.extra["NEOFORGE_VERSION"] as String
 val SODIUM_VERSION = rootProject.extra["SODIUM_VERSION"] as String
 val CONTROLIFY_VERSION = rootProject.extra["CONTROLIFY_VERSION"] as String
@@ -102,14 +103,14 @@ tasks {
     processResources {
         val modVersion = project.version
         inputs.property("version", modVersion)
-        inputs.property("minecraft_version", MINECRAFT_VERSION)
+        inputs.property("minecraft_version_range", MINECRAFT_VERSION_RANGE)
         inputs.property("sodium_version", SODIUM_VERSION)
         inputs.property("controlifyEnabled", CONTROLIFY_ENABLED)
 
         filesMatching("META-INF/neoforge.mods.toml") {
             expand(mapOf(
                 "version" to modVersion,
-                "minecraft_version" to MINECRAFT_VERSION,
+                "minecraft_version_range" to MINECRAFT_VERSION_RANGE,
                 "sodium_version" to SODIUM_VERSION
             ))
         }

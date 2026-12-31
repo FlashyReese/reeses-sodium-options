@@ -5,10 +5,12 @@ plugins {
     id("com.gradleup.shadow") version "9.6.1" apply false
 }
 
-val MINECRAFT_VERSION = "26.4"
-val NEOFORGE_VERSION = "26.4.0.0-beta"
+val MINECRAFT_VERSION = "26.4.1"
+val MINECRAFT_MIN_VERSION = "26.4"
+val MINECRAFT_MAX_VERSION_EXCLUSIVE = "26.5"
+val NEOFORGE_VERSION = "26.4.1.0-beta"
 val FABRIC_LOADER_VERSION = "0.20.1"
-val FABRIC_API_VERSION = "0.169.2+26.4"
+val FABRIC_API_VERSION = "0.169.5+26.4.1"
 // Controlify has no published build for 26.4 yet.
 val CONTROLIFY_VERSION = "4.0.0-beta.1+mc26.3"
 val CONTROLIFY_ENABLED = providers.gradleProperty("rso.enableControlify")
@@ -19,10 +21,12 @@ val CONTROLIFY_ENABLED = providers.gradleProperty("rso.enableControlify")
 // https://semver.org/
 val MAVEN_GROUP = providers.gradleProperty("maven_group").get()
 val ARCHIVE_NAME = providers.gradleProperty("archives_name").get()
-val MOD_VERSION = "2.2.9"
+val MOD_VERSION = "2.3.0"
 val SODIUM_VERSION = "0.9.4+mc26.4"
 
 extra["MINECRAFT_VERSION"] = MINECRAFT_VERSION
+extra["FABRIC_MINECRAFT_VERSION_RANGE"] = ">=$MINECRAFT_MIN_VERSION <$MINECRAFT_MAX_VERSION_EXCLUSIVE"
+extra["NEOFORGE_MINECRAFT_VERSION_RANGE"] = "[$MINECRAFT_MIN_VERSION,$MINECRAFT_MAX_VERSION_EXCLUSIVE)"
 extra["NEOFORGE_VERSION"] = NEOFORGE_VERSION
 extra["FABRIC_LOADER_VERSION"] = FABRIC_LOADER_VERSION
 extra["FABRIC_API_VERSION"] = FABRIC_API_VERSION

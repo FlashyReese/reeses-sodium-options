@@ -10,6 +10,7 @@ plugins {
 }
 
 val MINECRAFT_VERSION = rootProject.extra["MINECRAFT_VERSION"] as String
+val MINECRAFT_VERSION_RANGE = rootProject.extra["FABRIC_MINECRAFT_VERSION_RANGE"] as String
 val FABRIC_LOADER_VERSION = rootProject.extra["FABRIC_LOADER_VERSION"] as String
 val FABRIC_API_VERSION = rootProject.extra["FABRIC_API_VERSION"] as String
 
@@ -113,14 +114,14 @@ tasks {
     processResources {
         val modVersion = project.version
         inputs.property("version", modVersion)
-        inputs.property("minecraft_version", MINECRAFT_VERSION)
+        inputs.property("minecraft_version_range", MINECRAFT_VERSION_RANGE)
         inputs.property("sodium_version", SODIUM_VERSION)
         inputs.property("controlifyEnabled", CONTROLIFY_ENABLED)
 
         filesMatching("fabric.mod.json") {
             expand(mapOf(
                 "version" to modVersion,
-                "minecraft_version" to MINECRAFT_VERSION,
+                "minecraft_version_range" to MINECRAFT_VERSION_RANGE,
                 "sodium_version" to SODIUM_VERSION
             ))
         }
